@@ -514,12 +514,35 @@ function ligacoes() {
   const saidas = {}, entradas = {};
   arestas.forEach(([a, b]) => { (saidas[a] = saidas[a] || []).push(b); (entradas[b] = entradas[b] || []).push(a); });
   const px = (r, i, n) => r.left - R.left + r.width * (i + 1) / (n + 1);
+  // caixas em coordenadas do diagrama, para desviar as setas que atravessariam alguma
+  const cx = Object.entries(bx).map(([t, r]) => ({t, l: r.left - R.left, r: r.right - R.left, a: r.top - R.top, b: r.bottom - R.top}));
+  const bez = (x1, y1, x2, y2, k) => { const u = 1 - k, m = (y1 + y2) / 2;
+    return [u*u*u*x1 + 3*u*u*k*x1 + 3*u*k*k*x2 + k*k*k*x2, u*u*u*y1 + 3*u*k*m*(u + k) + k*k*k*y2]; };
+  const dentro = (x, y, o, f) => x > o.l - f && x < o.r + f && y > o.a - f && y < o.b + f;
+  const f = n => n.toFixed(1);
+  let desvios = 0;
   const ps = arestas.map(([a, b]) => {
     const ra = bx[a], rb = bx[b];
     const x1 = px(ra, saidas[a].indexOf(b), saidas[a].length), y1 = ra.top - R.top;
     const x2 = px(rb, entradas[b].indexOf(a), entradas[b].length), y2 = rb.bottom - R.top + 1;
     const m = (y1 + y2) / 2;
-    return `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)} C${x1.toFixed(1)} ${m.toFixed(1)} ${x2.toFixed(1)} ${m.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" marker-end="url(#seta)"/>`;
+    const reta = `M${f(x1)} ${f(y1)} C${f(x1)} ${f(m)} ${f(x2)} ${f(m)} ${f(x2)} ${f(y2)}`;
+    const outras = cx.filter(o => o.t !== a && o.t !== b && o.b > y2 + 1 && o.a < y1 - 1);
+    let bate = false;
+    for (let i = 1; i < 40 && !bate; i++) { const [x, y] = bez(x1, y1, x2, y2, i / 40); bate = outras.some(o => dentro(x, y, o, 3)); }
+    if (!bate) return `<path d="${reta}" marker-end="url(#seta)"/>`;
+    // passa por um corredor vertical livre entre as caixas do meio (o mais perto do caminho reto)
+    const obs = outras, topo = Math.min(...obs.map(o => o.a)), fundo = Math.max(...obs.map(o => o.b));
+    const passo = 6 * (desvios % 3);
+    const livres = [3 + passo, R.width - 3 - passo, ...obs.flatMap(o => [o.l - 7 - passo, o.r + 7 + passo])]
+      .filter(x => x >= 2 && x <= R.width - 2 && !obs.some(o => x > o.l - 4 && x < o.r + 4));
+    // sem corredor entre as caixas: contorna pela margem do painel (há 14px de folga de cada lado)
+    const meio = (x1 + x2) / 2, fora = 5 + 4 * (desvios % 2);
+    const cand = livres.length ? livres : [-fora, R.width + fora];
+    const xc = cand.sort((p, q) => Math.abs(p - meio) - Math.abs(q - meio))[0];
+    desvios++;
+    const yb = fundo + 4, yt = topo - 4, m1 = (y1 + yb) / 2, m2 = (yt + y2) / 2;
+    return `<path d="M${f(x1)} ${f(y1)} C${f(x1)} ${f(m1)} ${f(xc)} ${f(m1)} ${f(xc)} ${f(yb)} L${f(xc)} ${f(yt)} C${f(xc)} ${f(m2)} ${f(x2)} ${f(m2)} ${f(x2)} ${f(y2)}" marker-end="url(#seta)"/>`;
   }).join('');
   svg.innerHTML = `<defs><marker id="seta" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" style="fill:currentColor;stroke:none"/></marker></defs>${ps}`;
 }
