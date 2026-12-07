@@ -1,0 +1,657 @@
+
+======================================================================
+BANCO ESCOLA
+======================================================================
+
+[escola 01] SELECT básico (Fácil) — OK — 30 linha(s) — sequência: igual
+  Liste o nome e o email de todos os professores, em ordem alfabética pelo nome.
+  colunas: nome, email
+    ('Bianca Moreira', 'bianca.moreira@escola.edu.br')
+    ('Bianca Nascimento', 'bianca.nascimento@escola.edu.br')
+    ('Bruno Pinto Lima', 'bruno.lima@escola.edu.br')
+    ('Davi Andrade', 'davi.andrade@escola.edu.br')
+    ('Diego Mendes', 'diego.mendes@escola.edu.br')
+    ('Eduarda Araújo', 'eduarda.araujo@escola.edu.br')
+    ('Felipe Araújo', 'felipe.araujo@escola.edu.br')
+    ('Gabriela Mendes', 'gabriela.mendes@escola.edu.br')
+    ... (+22)
+
+[escola 02] WHERE com AND (Fácil) — OK — 2 linha(s) — sequência: igual
+  Mostre matrícula, nome e cidade dos alunos bolsistas (`bolsista = 1`) que moram em Campinas.
+  colunas: matricula, nome, cidade
+    ('A2026020', 'Bernardo Nunes Costa', 'Campinas')
+    ('A2024025', 'Enzo Soares Mendes', 'Campinas')
+
+[escola 03] IS NULL (Fácil) — OK — 12 linha(s) — sequência: igual
+  Quais alunos não têm email cadastrado? Mostre matrícula e nome.
+  colunas: matricula, nome
+    ('A2024002', 'Vitória Santos')
+    ('A2024005', 'Priscila Pereira')
+    ('A2025014', 'Fábio Barbosa Souza')
+    ('A2025018', 'Larissa Lopes Ramos')
+    ('A2025024', 'Larissa Freitas')
+    ('A2024023', 'Helena Moreira')
+    ('A2024026', 'Otávio Teixeira')
+    ('A2024031', 'Vinícius Pereira')
+    ... (+4)
+
+[escola 04] ORDER BY e LIMIT (Fácil) — OK — 5 linha(s) — sequência: igual
+  Mostre os 5 professores com os maiores salários (nome e salário), do maior para o menor.
+  colunas: nome, salario
+    ('Renata Gonçalves', 9489.47)
+    ('Luísa Pinto', 9469.57)
+    ('Bianca Nascimento', 9437.47)
+    ('Luísa Lima', 8981.56)
+    ('Sérgio Fernandes', 8795.94)
+
+[escola 05] Datas (Fácil) — OK — 43 linha(s) — sequência: igual
+  Liste nome e data de nascimento dos alunos nascidos em 2009, do mais velho para o mais novo (desempate pelo nome).
+  colunas: nome, data_nascimento
+    ('Marcelo Barbosa', '2009-01-15')
+    ('Larissa Teixeira', '2009-01-24')
+    ('Fernanda Santos', '2009-01-27')
+    ('Wesley Rocha', '2009-02-10')
+    ('Beatriz Costa', '2009-02-16')
+    ('Bianca Lopes Freitas', '2009-02-20')
+    ('Lívia Santos Dias', '2009-03-04')
+    ('Ana Vieira', '2009-03-07')
+    ... (+35)
+
+[escola 06] GROUP BY (Fácil) — OK — 8 linha(s) — sequência: igual
+  Quantos alunos moram em cada cidade? Mostre cidade e quantidade, da cidade com mais alunos para a com menos (desempate pelo nome da cidade).
+  colunas: cidade, quantidade
+    ('São Paulo', 48)
+    ('Campinas', 21)
+    ('Santo André', 17)
+    ('Guarulhos', 15)
+    ('Jundiaí', 13)
+    ('Sorocaba', 13)
+    ('Osasco', 12)
+    ('Santos', 11)
+
+[escola 07] INNER JOIN (Médio) — OK — 27 linha(s) — sequência: igual
+  Mostre o nome de cada disciplina e o nome do professor responsável. Disciplinas sem professor não devem aparecer.
+  colunas: disciplina, professor
+    ('Matemática', 'Marcelo Machado')
+    ('Língua Portuguesa', 'Júlia Santana')
+    ('História', 'Murilo Nunes')
+    ('Geografia', 'Gabriela Mendes')
+    ('Física', 'Luísa Pinto')
+    ('Química', 'Davi Andrade')
+    ('Biologia', 'Renata Gonçalves')
+    ('Inglês', 'Júlia Monteiro')
+    ... (+19)
+
+[escola 08] LEFT JOIN (Médio) — OK — 4 linha(s) — sequência: igual
+  Quais professores não são responsáveis por nenhuma disciplina? Mostre o nome deles.
+  colunas: nome
+    ('Nicolas Santana',)
+    ('Giovana Ferreira',)
+    ('Priscila Marques Ribeiro',)
+    ('Sérgio Fernandes',)
+
+[escola 09] JOIN com filtro (Médio) — OK — 94 linha(s) — sequência: igual
+  Liste nome do aluno, código da turma e turno de todos os alunos das turmas de 2026, ordenados pelo código da turma e depois pelo nome do aluno.
+  colunas: nome, codigo, turno
+    ('Bianca Alves', '2026-1A', 'manhã')
+    ('Eduardo Freitas', '2026-1A', 'manhã')
+    ('Felipe Freitas', '2026-1A', 'manhã')
+    ('Henrique Dias', '2026-1A', 'manhã')
+    ('Isabela Ferreira Freitas', '2026-1A', 'manhã')
+    ('Isabela Nascimento', '2026-1A', 'manhã')
+    ('Manuela Monteiro Gomes', '2026-1A', 'manhã')
+    ('Marina Dias', '2026-1A', 'manhã')
+    ... (+86)
+
+[escola 10] LEFT JOIN com COUNT (Médio) — OK — 12 linha(s) — sequência: igual
+  Para cada turma de 2026, mostre o código e quantos alunos ela tem. Turmas vazias também devem aparecer, com 0.
+  colunas: codigo, qtd_alunos
+    ('2026-1A', 11)
+    ('2026-1B', 13)
+    ('2026-1C', 6)
+    ('2026-1D', 11)
+    ('2026-2A', 7)
+    ('2026-2B', 6)
+    ('2026-2C', 9)
+    ('2026-2D', 8)
+    ... (+4)
+
+[escola 11] AVG com JOIN (Médio) — OK — 8 linha(s) — sequência: igual
+  Calcule a média das notas de cada disciplina: nome da disciplina e média com 2 casas decimais.
+  colunas: disciplina, media
+    ('Matemática', 6.97)
+    ('Língua Portuguesa', 6.38)
+    ('História', 6.64)
+    ('Geografia', 6.55)
+    ('Física', 6.87)
+    ('Química', 7.32)
+    ('Biologia', 6.62)
+    ('Inglês', 6.11)
+
+[escola 12] COUNT(*) × COUNT(coluna) (Médio) — OK — 1 linha(s) — sequência: igual
+  Em uma única linha, mostre quantas notas existem no total, quantas já foram lançadas e quantas estão pendentes (nota NULL).
+  colunas: total, lancadas, pendentes
+    (200, 191, 9)
+
+[escola 13] HAVING (Médio) — OK — 5 linha(s) — sequência: igual
+  Quais turmas têm mais de 8 alunos? Mostre o código da turma e a quantidade de alunos.
+  colunas: codigo, qtd_alunos
+    ('2026-1A', 11)
+    ('2026-1B', 13)
+    ('2026-1D', 11)
+    ('2026-2C', 9)
+    ('2026-3C', 13)
+
+[escola 14] Subconsulta escalar (Médio) — OK — 14 linha(s) — sequência: igual
+  Liste nome e salário dos professores que ganham acima da média salarial de todos os professores.
+  colunas: nome, salario
+    ('Renata Gonçalves', 9489.47)
+    ('Leonardo Silva', 7722.18)
+    ('Bruno Pinto Lima', 8599.67)
+    ('Vitória Soares', 7620.38)
+    ('Júlia Monteiro', 8503.41)
+    ('Priscila Freitas', 8652.75)
+    ('Gabriela Mendes', 8381.55)
+    ('Matheus Lopes Oliveira', 8162.24)
+    ... (+6)
+
+[escola 15] NOT EXISTS (Médio) — OK — 92 linha(s) — sequência: igual
+  Quais alunos nunca receberam nenhuma nota (não aparecem na tabela notas)? Mostre matrícula e nome, em ordem de nome.
+  colunas: matricula, nome
+    ('A2025043', 'Alice Araújo Martins')
+    ('A2025035', 'Ana Alves')
+    ('A2025025', 'Ana Lopes Soares')
+    ('A2024033', 'Ana Vieira')
+    ('A2026015', 'Arthur Marques Lopes')
+    ('A2026047', 'Beatriz Correia')
+    ('A2026046', 'Beatriz Oliveira')
+    ('A2026029', 'Bianca Alves')
+    ... (+84)
+
+[escola 16] CASE (Médio) — OK — 58 linha(s) — sequência: igual
+  Para cada aluno com pelo menos uma nota lançada, mostre nome, média (2 casas) e situação: 'Aprovado' se a média for 6 ou mais, 'Recuperação' se for de 4 até menos de 6, e 'Reprovado' se for menor que 4.
+  colunas: nome, media, situacao
+    ('Beatriz Teixeira', 6.03, 'Aprovado')
+    ('Sérgio Costa', 6.45, 'Aprovado')
+    ('Vinícius Oliveira', 6.1, 'Aprovado')
+    ('Murilo Machado', 5.42, 'Recuperação')
+    ('André Andrade Barbosa', 6.8, 'Aprovado')
+    ('Priscila Pereira', 7.03, 'Aprovado')
+    ('Vitor Santana Nascimento', 7.1, 'Aprovado')
+    ('Clara Soares Correia', 6.0, 'Aprovado')
+    ... (+50)
+
+[escola 17] CTE (WITH) (Intermediário) — OK — 29 linha(s) — sequência: igual
+  Usando WITH, calcule a média de cada aluno e mostre só os alunos cuja média é maior que a média geral de todas as notas lançadas. Mostre nome e média (2 casas), da maior média para a menor (desempate pelo nome).
+  colunas: nome, media
+    ('Sérgio Lopes', 9.95)
+    ('Tiago Teixeira', 9.23)
+    ('Gabriel Gomes', 9.0)
+    ('Letícia Correia Cardoso', 8.6)
+    ('Rafael Rocha', 8.57)
+    ('Lívia Gonçalves', 8.25)
+    ('Igor Pinto Oliveira', 7.74)
+    ('Gabriela Carvalho Soares', 7.73)
+    ... (+21)
+
+[escola 18] Função de janela: RANK (Intermediário) — OK — 21 linha(s) — sequência: igual
+  Mostre o melhor aluno de cada turma (maior média): código da turma, nome e média (2 casas). Se houver empate no 1º lugar, mostre todos. Use `RANK() OVER (PARTITION BY ...)`. Ordene pelo código da turma.
+  colunas: codigo, nome, media
+    ('2024-1A', 'Paulo Moreira', 6.3)
+    ('2024-1B', 'Rafaela Costa', 6.53)
+    ('2024-2B', 'Olívia Rocha', 6.46)
+    ('2024-2C', 'Sérgio Costa', 6.45)
+    ('2025-1A', 'Lívia Gonçalves', 8.25)
+    ('2025-1B', 'Heitor Santos', 6.55)
+    ('2025-1C', 'André Andrade Barbosa', 6.8)
+    ('2025-2A', 'Isabela Alves', 7.35)
+    ... (+13)
+
+[escola 19] DDL: CREATE TABLE (Médio) — OK — 1 linha(s) — sequência: igual
+  Crie a tabela `frequencias` com estas colunas, nesta ordem: `id` (inteiro, chave primária); `aluno_id` (inteiro, obrigatório, chave estrangeira para `alunos`); `data_aula` (data, obrigatória); `presente` (inteiro, obrigatório, só aceita 0 ou 1). Um aluno não pode ter duas frequências na mesma data.
+  colunas: colunas, fk_alunos, restricoes_unique
+    ('id PK, aluno_id NOT NULL, data_aula NOT NULL, presente NOT NULL', 1, 1)
+
+[escola 20] DML: INSERT com subconsulta (Médio) — OK — 1 linha(s) — sequência: igual
+  Matricule a aluna Beatriz Nunes: matrícula 'A2026999', nascida em 15/03/2011, mora em Santos, não é bolsista, sem email, na turma de código '2026-1A'. Descubra o id da turma com uma subconsulta dentro do INSERT.
+  colunas: matricula, nome, data_nascimento, email, cidade, bolsista, codigo
+    ('A2026999', 'Beatriz Nunes', '2011-03-15', None, 'Santos', 0, '2026-1A')
+
+======================================================================
+BANCO LOJA
+======================================================================
+
+[loja 01] SELECT com WHERE (Fácil) — OK — 16 linha(s) — sequência: igual
+  Liste nome e preço dos produtos que custam mais de R$ 1.000,00, do mais caro para o mais barato (desempate pelo nome).
+  colunas: nome, preco
+    ('MacBook Air M2', 8499)
+    ('iPhone 15 128GB', 4999)
+    ('Smart TV 65" TCL QLED', 3999)
+    ('Notebook Dell Inspiron 15', 3799)
+    ('Notebook Lenovo IdeaPad 3 i5', 3299)
+    ('Monitor 34" ultrawide LG', 2499)
+    ('Smart TV 50" 4K LG', 2399)
+    ('Esteira elétrica dobrável', 2199)
+    ... (+8)
+
+[loja 02] IN (Fácil) — OK — 25 linha(s) — sequência: igual
+  Mostre nome, cidade e UF dos clientes de MG ou RJ, em ordem alfabética de nome.
+  colunas: nome, cidade, uf
+    ('Arthur Lopes', 'Rio de Janeiro', 'RJ')
+    ('Beatriz Marques', 'Rio de Janeiro', 'RJ')
+    ('Camila Moreira Santos', 'Niterói', 'RJ')
+    ('Davi Machado Marques', 'Uberlândia', 'MG')
+    ('Gabriel Mendes', 'Uberlândia', 'MG')
+    ('Gustavo Monteiro', 'Niterói', 'RJ')
+    ('Heitor Mendes', 'Belo Horizonte', 'MG')
+    ('João Dias Gonçalves', 'Rio de Janeiro', 'RJ')
+    ... (+17)
+
+[loja 03] IS NULL (Fácil) — OK — 4 linha(s) — sequência: igual
+  Quais produtos estão sem categoria? Mostre id, nome e preço.
+  colunas: id, nome, preco
+    (97, 'Cartão-presente R$ 50', 50)
+    (98, 'Cartão-presente R$ 100', 100)
+    (99, 'Embalagem para presente', 9.9)
+    (100, 'Kit surpresa', 79.9)
+
+[loja 04] GROUP BY (Fácil) — OK — 5 linha(s) — sequência: igual
+  Quantos pedidos existem em cada status? Mostre status e quantidade.
+  colunas: status, quantidade
+    ('cancelado', 9)
+    ('entregue', 134)
+    ('enviado', 2)
+    ('pago', 3)
+    ('pendente', 2)
+
+[loja 05] Datas e GROUP BY (Fácil) — OK — 3 linha(s) — sequência: igual
+  Quantos pedidos foram feitos em cada ano? Mostre ano e quantidade, em ordem de ano.
+  colunas: ano, quantidade
+    ('2024', 38)
+    ('2025', 38)
+    ('2026', 74)
+
+[loja 06] INNER JOIN (Médio) — OK — 9 linha(s) — sequência: igual
+  Mostre nome do produto, nome da categoria e preço dos produtos ativos que estão sem estoque (estoque = 0).
+  colunas: produto, categoria, preco
+    ('Smart TV 50" 4K LG', 'TVs', 2399)
+    ('Garrafa térmica 1L', 'Utensílios', 89.9)
+    ('Tábua de corte de bambu', 'Utensílios', 49.9)
+    ('Travesseiro de plumas', 'Cama e Banho', 129.9)
+    ('Edredom queen', 'Cama e Banho', 289.9)
+    ('Tapete de yoga', 'Fitness', 99.9)
+    ('Capacete ciclismo', 'Ciclismo', 149.9)
+    ('Bomba de ar portátil', 'Ciclismo', 69.9)
+    ... (+1)
+
+[loja 07] Auto-relacionamento (self join) (Médio) — OK — 24 linha(s) — sequência: igual
+  A tabela categorias aponta para ela mesma (`categoria_pai_id`). Liste cada subcategoria com o nome da sua categoria-pai: colunas categoria e categoria_pai.
+  colunas: categoria, categoria_pai
+    ('Celulares', 'Eletrônicos')
+    ('Fones de Ouvido', 'Eletrônicos')
+    ('TVs', 'Eletrônicos')
+    ('Caixas de Som', 'Eletrônicos')
+    ('Notebooks', 'Informática')
+    ('Periféricos', 'Informática')
+    ('Monitores', 'Informática')
+    ('Armazenamento', 'Informática')
+    ... (+16)
+
+[loja 08] LEFT JOIN (Médio) — OK — 30 linha(s) — sequência: igual
+  Quais clientes nunca fizeram nenhum pedido? Mostre nome e email.
+  colunas: nome, email
+    ('Gustavo Oliveira', 'gustavo.oliveira@outlook.com')
+    ('Diego Monteiro', 'diego.monteiro@yahoo.com.br')
+    ('Tatiane Santana', 'tatiane.santana@outlook.com')
+    ('Matheus Soares Rocha', 'matheus.rocha@hotmail.com')
+    ('Thiago Rocha', 'thiago.rocha@hotmail.com')
+    ('Ricardo Carvalho', 'ricardo.carvalho@yahoo.com.br')
+    ('Beatriz Marques', 'beatriz.marques@hotmail.com')
+    ('Júlia Nascimento Soares', 'julia.soares@yahoo.com.br')
+    ... (+22)
+
+[loja 09] SUM com JOIN e LIMIT (Médio) — OK — 10 linha(s) — sequência: igual
+  Mostre os 10 pedidos de maior valor em produtos (soma de quantidade × preço unitário): id do pedido, nome do cliente e valor total. Do maior para o menor.
+  colunas: id, nome, valor_total
+    (15, 'Eduardo Rodrigues', 3999)
+    (37, 'Igor Teixeira', 3412.6)
+    (113, 'Otávio Pereira', 2958.9)
+    (65, 'Leonardo Gomes Soares', 2499)
+    (118, 'Yasmin Nunes Souza', 2398.8)
+    (9, 'Igor Teixeira', 2374.05)
+    (40, 'Samuel Santana Souza', 1923.9)
+    (105, 'Vitor Ribeiro Andrade', 1899)
+    ... (+2)
+
+[loja 10] HAVING (Médio) — OK — 10 linha(s) — sequência: igual
+  Quais clientes fizeram mais de 4 pedidos? Mostre nome e quantidade de pedidos, do maior para o menor (desempate pelo nome).
+  colunas: nome, qtd_pedidos
+    ('Patrícia Santos', 13)
+    ('Luiz Rocha', 8)
+    ('Nicolas Ferreira Dias', 8)
+    ('Rafaela Moura', 8)
+    ('Clara Santos Andrade', 7)
+    ('Eduardo Rodrigues', 6)
+    ('Vitor Pinto', 6)
+    ('Davi Machado Marques', 5)
+    ... (+2)
+
+[loja 11] JOIN + GROUP BY + HAVING (Médio) — OK — 6 linha(s) — sequência: igual
+  Calcule o faturamento por categoria (soma de quantidade × preço unitário), sem contar pedidos cancelados. Mostre só as categorias com faturamento acima de R$ 3.000,00, do maior para o menor.
+  colunas: categoria, faturamento
+    ('Monitores', 10704.1)
+    ('TVs', 7797)
+    ('Caixas de Som', 3752.7)
+    ('Celulares', 3398)
+    ('Bolsas', 3364.25)
+    ('Notebooks', 3299)
+
+[loja 12] NOT IN (Médio) — OK — 28 linha(s) — sequência: igual
+  Quais produtos nunca foram vendidos (não aparecem em nenhum item de pedido)? Mostre id e nome.
+  colunas: id, nome
+    (3, 'iPhone 15 128GB')
+    (4, 'Smartphone Redmi Note 13')
+    (7, 'Headset Gamer HyperX Cloud')
+    (8, 'Fone com fio Philips')
+    (9, 'Smart TV 50" 4K LG')
+    (12, 'Smart TV 32" Philco')
+    (15, 'Soundbar Samsung 2.1')
+    (18, 'Notebook Dell Inspiron 15')
+    ... (+20)
+
+[loja 13] Subconsulta correlacionada (Médio) — OK — 42 linha(s) — sequência: igual
+  Liste os produtos que custam mais que a média de preço da sua própria categoria: nome, preço e categoria_id.
+  colunas: nome, preco, categoria_id
+    ('iPhone 15 128GB', 4999, 7)
+    ('Fone Bluetooth JBL Tune 520', 279.9, 8)
+    ('Fone sem fio Galaxy Buds FE', 399, 8)
+    ('Headset Gamer HyperX Cloud', 349.9, 8)
+    ('Smart TV 50" 4K LG', 2399, 9)
+    ('Smart TV 65" TCL QLED', 3999, 9)
+    ('Caixa JBL Flip 6', 699, 10)
+    ('Soundbar Samsung 2.1', 899, 10)
+    ... (+34)
+
+[loja 14] CTE (WITH) (Intermediário) — OK — 1 linha(s) — sequência: igual
+  Usando WITH, calcule o valor de cada pedido não cancelado que tem itens (soma dos itens + frete) e depois o ticket médio (a média desses valores), com 2 casas decimais.
+  colunas: ticket_medio
+    (397.21,)
+
+[loja 15] Janela: ROW_NUMBER (Intermediário) — OK — 50 linha(s) — sequência: igual
+  Para cada cliente que já comprou, mostre o primeiro pedido dele: nome do cliente, id do pedido e data. Use `ROW_NUMBER()` (se houver dois pedidos na mesma data, fica o de menor id).
+  colunas: nome, id, data_pedido
+    ('Igor Teixeira', 9, '2024-05-05')
+    ('Patrícia Santos', 3, '2024-03-11')
+    ('Vitor Ribeiro Andrade', 105, '2026-06-28')
+    ('Murilo Cardoso', 11, '2024-05-12')
+    ('Arthur Lopes', 125, '2026-09-02')
+    ('Eduardo Rodrigues', 10, '2024-05-11')
+    ('Lívia Ribeiro', 39, '2025-01-03')
+    ('Samuel Gomes', 104, '2026-06-27')
+    ... (+42)
+
+[loja 16] Janela: SUM OVER (acumulado) (Intermediário) — OK — 11 linha(s) — sequência: igual
+  Mostre o faturamento de cada mês de 2025 (itens de pedidos não cancelados) e o acumulado do ano até aquele mês. Colunas: mes (AAAA-MM), faturamento, acumulado. Em ordem de mês.
+  colunas: mes, faturamento, acumulado
+    ('2025-01', 2654.51, 2654.51)
+    ('2025-02', 109.80000000000001, 2764.3100000000004)
+    ('2025-03', 737.1, 3501.4100000000003)
+    ('2025-05', 179.70000000000002, 3681.11)
+    ('2025-06', 69.9, 3751.01)
+    ('2025-07', 416.31, 4167.320000000001)
+    ('2025-08', 139.8, 4307.12)
+    ('2025-09', 923.4, 5230.52)
+    ... (+3)
+
+[loja 17] Janela: DENSE_RANK (Intermediário) — OK — 56 linha(s) — sequência: igual
+  Em cada categoria, quais são os 2 produtos mais vendidos em quantidade (somando todos os itens)? Mostre categoria, produto, quantidade vendida e a posição com `DENSE_RANK()` — empates ficam na mesma posição. Ordene por categoria, posição e produto.
+  colunas: categoria, produto, qtd, posicao
+    ('Acessórios', 'Boné aba curva', 6, 1)
+    ('Acessórios', 'Carteira de couro', 6, 1)
+    ('Acessórios', 'Relógio digital Casio', 3, 2)
+    ('Armazenamento', 'Pen drive SanDisk 64GB', 6, 1)
+    ('Armazenamento', 'SSD Kingston 480GB', 3, 2)
+    ('Bolsas', 'Bolsa tote de lona', 14, 1)
+    ('Bolsas', 'Mala de viagem média', 4, 2)
+    ('Cadernos', 'Bloco de notas adesivas', 6, 1)
+    ... (+48)
+
+[loja 18] DDL: ALTER TABLE (Fácil) — OK — 1 linha(s) — sequência: igual
+  Adicione à tabela produtos a coluna `desconto` (decimal com 2 casas), obrigatória, com valor padrão 0, que só aceita valores de 0 a 50.
+  colunas: obrigatoria, produtos, soma_descontos
+    (1, 100, 0)
+
+[loja 19] DDL: CREATE VIEW (Médio) — OK — 150 linha(s) — sequência: igual
+  Crie a view `vw_pedidos_clientes` com as colunas pedido_id, cliente, data_pedido, status e total_itens (soma de quantidade × preço unitário). Pedidos sem itens devem aparecer com total_itens = 0 (use LEFT JOIN e COALESCE).
+  colunas: pedido_id, cliente, data_pedido, status, total_itens
+    (1, 'Renan Ramos', '2024-02-02', 'entregue', 159.8)
+    (2, 'Natália Pereira Andrade', '2024-02-14', 'entregue', 99.9)
+    (3, 'Patrícia Santos', '2024-03-11', 'entregue', 59.8)
+    (4, 'Gustavo Monteiro', '2024-03-31', 'entregue', 322.15)
+    (5, 'Sabrina Teixeira', '2024-04-03', 'entregue', 79.9)
+    (6, 'Wesley Soares', '2024-04-06', 'entregue', 205.5)
+    (7, 'Luana Almeida', '2024-04-13', 'entregue', 221.82)
+    (8, 'Tatiane Pinto Mendes', '2024-05-05', 'entregue', 99.9)
+    ... (+142)
+
+[loja 20] DML: UPDATE com subconsulta (Médio) — OK — 4 linha(s) — sequência: igual
+  Os produtos da categoria 'Fones de Ouvido' ficaram 10% mais caros. Atualize o preço (arredondado para 2 casas), usando uma subconsulta para achar o id da categoria.
+  colunas: sku, preco
+    ('FON-0005', 307.89)
+    ('FON-0006', 438.9)
+    ('FON-0007', 384.89)
+    ('FON-0008', 43.89)
+
+======================================================================
+BANCO BIBLIOTECA
+======================================================================
+
+[biblioteca 01] SELECT com WHERE (Fácil) — OK — 14 linha(s) — sequência: igual
+  Liste título e ano de publicação dos livros publicados antes de 1900, do mais antigo para o mais novo.
+  colunas: titulo, ano_publicacao
+    ('Razão e Sensibilidade', 1811)
+    ('Orgulho e Preconceito', 1813)
+    ('O Guarani', 1857)
+    ('Iracema', 1865)
+    ('Senhora', 1875)
+    ('Helena', 1876)
+    ('O Primo Basílio', 1878)
+    ('Memórias Póstumas de Brás Cubas', 1881)
+    ... (+6)
+
+[biblioteca 02] WHERE com AND (Fácil) — OK — 5 linha(s) — sequência: igual
+  Mostre nome e email dos membros do tipo 'professor' que estão ativos (`ativo = 1`).
+  colunas: nome, email
+    ('Otávio Correia', 'otavio.correia@uni.edu.br')
+    ('Bernardo Andrade', 'bernardo.andrade@gmail.com')
+    ('Manuela Vieira Souza', 'manuela.souza@uni.edu.br')
+    ('Vitória Andrade', 'vitoria.andrade@uni.edu.br')
+    ('Priscila Ribeiro Oliveira', 'priscila.oliveira@gmail.com')
+
+[biblioteca 03] LIKE com OR (Fácil) — OK — 21 linha(s) — sequência: igual
+  Liste os títulos que começam com o artigo 'O ' ou 'A ' (por exemplo: O Cortiço, A Hora da Estrela).
+  colunas: titulo
+    ('O Alienista',)
+    ('A Hora da Estrela',)
+    ('A Paixão Segundo G.H.',)
+    ('A Rosa do Povo',)
+    ('O Guarani',)
+    ('O Quinze',)
+    ('O Cortiço',)
+    ('O Mulato',)
+    ... (+13)
+
+[biblioteca 04] GROUP BY (Fácil) — OK — 11 linha(s) — sequência: igual
+  Quantos livros há de cada gênero? Do gênero com mais livros para o com menos (desempate pelo nome do gênero).
+  colunas: genero, quantidade
+    ('Romance', 44)
+    ('Conto', 7)
+    ('Poesia', 4)
+    ('Distopia', 3)
+    ('Infantojuvenil', 3)
+    ('Policial', 3)
+    ('Fantasia', 2)
+    ('Ficção científica', 2)
+    ... (+3)
+
+[biblioteca 05] IS NULL (Fácil) — OK — 9 linha(s) — sequência: igual
+  Liste os empréstimos ainda não devolvidos: id, livro_id, membro_id, data_emprestimo e data_prevista, ordenados pela data prevista (desempate pelo id).
+  colunas: id, livro_id, membro_id, data_emprestimo, data_prevista
+    (30, 9, 1, '2024-04-10', '2024-04-24')
+    (75, 18, 42, '2025-06-17', '2025-07-01')
+    (167, 3, 56, '2026-08-06', '2026-08-20')
+    (192, 16, 54, '2026-10-26', '2026-11-09')
+    (193, 63, 10, '2026-11-04', '2026-11-18')
+    (194, 57, 42, '2026-11-07', '2026-11-21')
+    (198, 45, 56, '2026-11-18', '2026-12-02')
+    (200, 27, 20, '2026-11-29', '2026-12-13')
+    ... (+1)
+
+[biblioteca 06] COUNT DISTINCT (Fácil) — OK — 1 linha(s) — sequência: igual
+  Quantas editoras diferentes existem no acervo? (Livros sem editora não contam.)
+  colunas: editoras
+    (12,)
+
+[biblioteca 07] INNER JOIN (Médio) — OK — 41 linha(s) — sequência: igual
+  Mostre título do livro e nome do autor de todos os livros de autores de nacionalidade 'Brasileira', ordenados pelo nome do autor e depois pelo título.
+  colunas: titulo, autor
+    ('O Cortiço', 'Aluísio Azevedo')
+    ('O Mulato', 'Aluísio Azevedo')
+    ('Auto da Compadecida', 'Ariano Suassuna')
+    ('A Rosa do Povo', 'Carlos Drummond de Andrade')
+    ('Sentimento do Mundo', 'Carlos Drummond de Andrade')
+    ('Quarto de Despejo', 'Carolina Maria de Jesus')
+    ('Ou Isto ou Aquilo', 'Cecília Meireles')
+    ('Romanceiro da Inconfidência', 'Cecília Meireles')
+    ... (+33)
+
+[biblioteca 08] LEFT JOIN (Médio) — OK — 3 linha(s) — sequência: igual
+  Quais autores não têm nenhum livro no acervo? Mostre o nome.
+  colunas: nome
+    ('Hilda Hilst',)
+    ('Manuel Bandeira',)
+    ('Rafaela Duarte',)
+
+[biblioteca 09] JOIN com 3 tabelas (Médio) — OK — 9 linha(s) — sequência: igual
+  Para cada empréstimo em aberto, mostre o nome do membro, o título do livro e a data prevista de devolução, da data prevista mais antiga para a mais nova (desempate pelo nome do membro).
+  colunas: nome, titulo, data_prevista
+    ('Eduardo Andrade', 'Perto do Coração Selvagem', '2024-04-24')
+    ('Lívia Lima', 'A Rosa do Povo', '2025-07-01')
+    ('Paula Moreira', 'Quincas Borba', '2026-08-20')
+    ('Yasmin Martins', 'Angústia', '2026-11-09')
+    ('Wesley Nascimento', 'Ficções', '2026-11-18')
+    ('Lívia Lima', 'Morte no Nilo', '2026-11-21')
+    ('Paula Moreira', 'Os Maias', '2026-12-02')
+    ('Joana Soares Pereira', 'As Meninas', '2026-12-13')
+    ... (+1)
+
+[biblioteca 10] Diferença entre datas (Médio) — OK — 6 linha(s) — sequência: igual
+  Considere hoje = 2026-12-01. Liste os empréstimos em aberto que estão atrasados (data prevista antes de hoje): nome do membro, título e dias de atraso. Do mais atrasado para o menos (desempate pelo nome).
+  colunas: nome, titulo, dias_atraso
+    ('Eduardo Andrade', 'Perto do Coração Selvagem', 951.0)
+    ('Lívia Lima', 'A Rosa do Povo', 518.0)
+    ('Paula Moreira', 'Quincas Borba', 103.0)
+    ('Yasmin Martins', 'Angústia', 22.0)
+    ('Wesley Nascimento', 'Ficções', 13.0)
+    ('Lívia Lima', 'Morte no Nilo', 10.0)
+
+[biblioteca 11] SUM com GROUP BY (Médio) — OK — 31 linha(s) — sequência: igual
+  Quanto cada membro já pagou de multa? Mostre nome e total de multas, só de quem tem alguma multa, do maior total para o menor (desempate pelo nome).
+  colunas: nome, total_multas
+    ('Isabela Correia', 96.0)
+    ('Lívia Lima', 70.5)
+    ('Bianca Ferreira', 61.5)
+    ('Gabriela Machado', 57.0)
+    ('Diego Almeida Barbosa', 40.5)
+    ('Yasmin Martins', 40.5)
+    ('Davi Alves', 36)
+    ('Eduarda Martins', 36.0)
+    ... (+23)
+
+[biblioteca 12] HAVING (Médio) — OK — 10 linha(s) — sequência: igual
+  Quais membros fizeram 7 ou mais empréstimos? Mostre nome, tipo e quantidade.
+  colunas: nome, tipo, quantidade
+    ('Isabela Correia', 'estudante', 16)
+    ('Wesley Nascimento', 'estudante', 9)
+    ('Otávio Carvalho', 'estudante', 8)
+    ('Joana Soares Pereira', 'estudante', 13)
+    ('Gabriela Machado', 'estudante', 8)
+    ('Heitor Marques Costa', 'comunidade', 7)
+    ('Lívia Lima', 'estudante', 16)
+    ('Bianca Ferreira', 'estudante', 10)
+    ... (+2)
+
+[biblioteca 13] NOT EXISTS (Médio) — OK — 16 linha(s) — sequência: igual
+  Quais livros nunca foram emprestados? Mostre título e gênero.
+  colunas: titulo, genero
+    ('Helena', 'Romance')
+    ('Capitães da Areia', 'Romance')
+    ('O Guarani', 'Romance')
+    ('O Quinze', 'Romance')
+    ('Sagarana', 'Conto')
+    ('Ponciá Vicêncio', 'Romance')
+    ('O Continente', 'Romance')
+    ('Memorial do Convento', 'Romance')
+    ... (+8)
+
+[biblioteca 14] Subconsulta no FROM (Médio) — OK — 1 linha(s) — sequência: igual
+  Qual livro foi mais emprestado? Mostre título e quantidade de empréstimos. Se houver empate no 1º lugar, mostre todos os empatados.
+  colunas: titulo, quantidade
+    ('Dom Casmurro', 12)
+
+[biblioteca 15] Datas e AVG (Médio) — OK — 4 linha(s) — sequência: igual
+  Para cada ano, mostre a quantidade de empréstimos e a duração média, em dias com 1 casa decimal, dos que já foram devolvidos. Em ordem de ano.
+  colunas: ano, quantidade, duracao_media
+    ('2023', 26, 12.4)
+    ('2024', 28, 16.0)
+    ('2025', 46, 15.0)
+    ('2026', 100, 14.3)
+
+[biblioteca 16] CASE com LEFT JOIN (Médio) — OK — 60 linha(s) — sequência: igual
+  Classifique todos os membros pelo número de empréstimos: 'assíduo' (5 ou mais), 'regular' (2 a 4), 'ocasional' (1) e 'nunca pegou' (0). Mostre nome, quantidade e classificação.
+  colunas: nome, quantidade, classificacao
+    ('Eduardo Andrade', 4, 'regular')
+    ('Tiago Fernandes', 3, 'regular')
+    ('Pedro Costa Gomes', 1, 'ocasional')
+    ('Thiago Silva', 4, 'regular')
+    ('Renan Santos', 5, 'assíduo')
+    ('Vitor Almeida', 0, 'nunca pegou')
+    ('Isabela Correia', 16, 'assíduo')
+    ('Pedro Machado', 3, 'regular')
+    ... (+52)
+
+[biblioteca 17] CTE com percentual (Intermediário) — OK — 11 linha(s) — sequência: igual
+  Usando WITH, calcule quantos empréstimos cada gênero teve e o percentual sobre o total de empréstimos (1 casa decimal). Do maior para o menor (desempate pelo gênero).
+  colunas: genero, quantidade, percentual
+    ('Romance', 121, 60.5)
+    ('Conto', 22, 11.0)
+    ('Policial', 13, 6.5)
+    ('Distopia', 9, 4.5)
+    ('Não ficção', 9, 4.5)
+    ('Poesia', 9, 4.5)
+    ('Infantojuvenil', 5, 2.5)
+    ('Referência', 5, 2.5)
+    ... (+3)
+
+[biblioteca 18] Janela: LAG (Intermediário) — OK — 100 linha(s) — sequência: igual
+  Considere só os empréstimos de 2026. Mostre membro_id, data_emprestimo e quantos dias se passaram desde o empréstimo anterior do mesmo membro (use `LAG`). O primeiro de cada membro fica NULL. Ordene por membro e data.
+  colunas: membro_id, data_emprestimo, dias_desde_anterior
+    (1, '2026-05-14', None)
+    (2, '2026-07-07', None)
+    (5, '2026-05-14', None)
+    (5, '2026-06-03', 20.0)
+    (5, '2026-06-15', 12.0)
+    (5, '2026-07-01', 16.0)
+    (5, '2026-07-19', 18.0)
+    (7, '2026-02-04', None)
+    ... (+92)
+
+[biblioteca 19] DML: DELETE e chave estrangeira (Médio) — OK — 1 linha(s) — sequência: igual
+  Exclua os membros inativos (`ativo = 0`) que nunca fizeram empréstimo. Antes, tente `DELETE FROM membros WHERE ativo = 0;` e veja o erro: por que ele acontece?
+  colunas: total_membros, inativos_restantes
+    (59, 5)
+
+[biblioteca 20] DML: UPDATE com cálculo (Médio) — OK — 1 linha(s) — sequência: igual
+  Registre hoje (2026-12-01) a devolução do empréstimo de id 194, que está atrasado, com multa de R$ 1,50 por dia de atraso. Calcule a multa dentro do próprio UPDATE.
+  colunas: id, data_devolucao, multa
+    (194, '2026-12-01', 15.0)

@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Treino SQL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&family=Kalam:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: estudo para prova, calmo e direto
+   IDEA um caderno quadriculado de exercícios, com pauta, margem vermelha e marca-texto
+   PICTURE o próprio editor pautado + a tabela de resultado, grandes, no topo
+   COLOUR papel branco, caneta azul, margem vermelha, marca-texto amarelo
+   TYPE Kalam (título manuscrito) + Atkinson Hyperlegible + JetBrains Mono
+   LAYOUT laptop: editor/resultados à esquerda, painel (exercícios/esquema/histórico) à direita; celular: tudo empilhado */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10131a);--grid:light-dark(#e6edf8,#1a2130);--ink:light-dark(#18202e,#e6eaf2);
+--muted:light-dark(#566175,#9aa4b6);--blue:light-dark(#1f45c9,#8ea9ff);--red:light-dark(#d43b3b,#ff7f76);
+--hl:light-dark(#fff07a,#4d4515);--panel:light-dark(#f5f7fc,#161b25);--line:light-dark(#d4dcea,#2a3243);
+--ok:light-dark(#17703f,#62d394);--okbg:light-dark(#e3f5ea,#14291d);--warn:light-dark(#975800,#f2b65c);--warnbg:light-dark(#fff3dc,#2e2410);
+--errbg:light-dark(#fdeceb,#2d1517);--code:light-dark(#fbfcff,#0d1017)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+button,select,textarea,input{font:inherit;color:inherit}
+code,pre,textarea,.mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace}
+code{overflow-wrap:anywhere;font-size:.88em;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+.topo{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;border-bottom:2px solid var(--red);padding:18px max(4vw,16px) 0}
+.linha1{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 20px}
+h1{font:700 clamp(34px,5vw,48px)/1.05 Kalam,"Comic Sans MS",cursive;margin:0;color:var(--blue);letter-spacing:-.01em}
+.sub{margin:4px 0 0;color:var(--muted);max-width:62ch}
+.acoes{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.salvo{font-size:14px;color:var(--muted);white-space:nowrap}
+.abas{display:flex;gap:6px;margin-top:16px;overflow-x:auto;scrollbar-width:none}
+.aba{flex:1 1 0;min-width:150px;text-align:left;border:1px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0;background:var(--panel);padding:10px 14px 9px;cursor:pointer;min-height:44px}
+.aba b{display:block;font-size:18px}
+.aba span{font-size:13px;color:var(--muted)}
+.aba[aria-selected=true]{background:var(--hl);border-color:var(--ink);box-shadow:inset 0 3px 0 var(--ink)}
+.aba[aria-selected=true] span{color:var(--ink)}
+.btn{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:9px 14px;min-height:44px;cursor:pointer;font-weight:700}
+.btn:hover{border-color:var(--ink)}
+.btn:focus-visible,.aba:focus-visible,textarea:focus-visible,.tab:focus-visible,.exh:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0d1220)}
+.btn.pri:hover{filter:brightness(1.1)}
+.btn.perigo{color:var(--red)}
+.btn.peq{min-height:36px;padding:5px 10px;font-size:14px}
+main{padding:20px max(4vw,16px) 40px;display:grid;gap:20px}
+@media(min-width:980px){main{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start}.lado{position:sticky;top:12px;max-height:calc(100vh - 24px);display:flex;flex-direction:column}}
+.folha{border:1px solid var(--line);border-radius:12px;background:var(--code);overflow:hidden}
+.folha-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--panel);font-size:14px;color:var(--muted)}
+textarea#sql{display:block;width:100%;min-height:200px;resize:vertical;border:0;margin:0;padding:6px 14px 6px 52px;font-size:16px;line-height:26px;tab-size:2;background-color:var(--code);background-image:linear-gradient(90deg,transparent 40px,var(--red) 40px,var(--red) 41.5px,transparent 41.5px),repeating-linear-gradient(transparent 0 25px,var(--grid) 25px 26px);background-attachment:local;background-position:0 6px;outline:none;white-space:pre;overflow:auto}
+.barra{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border-top:1px solid var(--line);background:var(--panel)}
+.barra .dica{margin-left:auto;font-size:13px;color:var(--muted)}
+kbd{font:12px "JetBrains Mono",monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 4px;background:var(--bg)}
+#saida{display:grid;gap:14px}
+.vazio{border:1.5px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted)}
+.res{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.res-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline;padding:8px 12px;background:var(--panel);border-bottom:1px solid var(--line)}
+.conta{font-weight:700}
+.conta mark{background:var(--hl);color:var(--ink);padding:0 4px;border-radius:3px}
+.res-top code{background:none;border:0;padding:0;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.scroll{overflow:auto;max-height:420px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap;vertical-align:top}
+th{position:sticky;top:0;background:var(--bg);font-family:"JetBrains Mono",monospace;font-size:13px;z-index:1}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+td.nulo{color:var(--muted);font-style:italic}
+tbody tr:nth-child(even){background:color-mix(in srgb,var(--panel) 70%,transparent)}
+.msg{padding:10px 12px;border-radius:10px;background:var(--okbg);color:var(--ok);font-weight:700}
+.msg small{display:block;font-weight:400;color:var(--ink)}
+.erro{border:1.5px solid var(--red);background:var(--errbg);border-radius:12px;padding:12px 14px}
+.erro h3{margin:0 0 4px;color:var(--red);font-size:17px}
+.erro pre{margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+.erro p{margin:4px 0 0}
+.lado{border:1px solid var(--line);border-radius:12px;background:var(--bg);overflow:hidden}
+.tabs{display:flex;border-bottom:1px solid var(--line);background:var(--panel)}
+.tab{flex:1;border:0;background:none;padding:12px 8px;min-height:46px;cursor:pointer;font-weight:700;color:var(--muted);border-bottom:3px solid transparent}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--blue)}
+.painel{padding:14px;overflow:auto;flex:1}
+.prog{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:14px}
+.prog .trilho{flex:1;height:10px;border-radius:6px;background:var(--panel);border:1px solid var(--line);overflow:hidden}
+.prog .trilho i{display:block;height:100%;background:var(--ok);transition:width .4s}
+.ex{border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:var(--bg)}
+.ex.aberto{border-color:var(--ink)}
+.exh{display:flex;gap:10px;align-items:center;width:100%;border:0;background:none;text-align:left;padding:10px 12px;cursor:pointer;min-height:48px}
+.num{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;border:1.5px solid var(--line)}
+.ex[data-st=ok] .num{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.ex[data-st=quase] .num{border-color:var(--warn);color:var(--warn)}
+.exh .tt{flex:1}
+.exh .tt b{display:block;font-size:15px}
+.nivel{font-size:12px;color:var(--muted)}
+.chip{flex:none;font-size:12px;border-radius:20px;padding:1px 8px;border:1px solid var(--line);color:var(--muted)}
+.chip.ddl{border-color:var(--red);color:var(--red)}
+.exb{padding:0 12px 12px 52px}
+.exb p{margin:0 0 10px}
+.aviso{font-size:14px;background:var(--warnbg);color:var(--ink);border-left:3px solid var(--warn);padding:6px 10px;border-radius:0 6px 6px 0;margin-bottom:10px}
+.exb .acoes{margin-bottom:8px}
+.fb{border-radius:8px;padding:8px 10px;font-size:15px;margin:8px 0}
+.fb.ok{background:var(--okbg);color:var(--ok);font-weight:700}
+.fb.quase{background:var(--warnbg);color:var(--warn)}
+.fb.nao{background:var(--errbg);color:var(--red)}
+.fb small{display:block;color:var(--ink);font-weight:400;overflow-wrap:anywhere}
+.gab{border:1px dashed var(--blue);border-radius:8px;padding:10px;margin-top:8px}
+.gab pre{margin:0 0 8px;overflow-x:auto;font-size:13.5px;line-height:1.5;background:var(--code);padding:10px;border-radius:6px}
+.gab .nota{font-size:14px;color:var(--muted);margin:6px 0}
+.tbl{border:1px solid var(--line);border-radius:10px;margin-bottom:10px;overflow:hidden}
+.tbl h4{margin:0;display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 12px;background:var(--panel);font-size:15px}
+.tbl h4 button{border:0;background:none;color:var(--blue);font:700 15px "JetBrains Mono",monospace;cursor:pointer;padding:4px 0;text-align:left}
+.tbl h4 span{font-weight:400;font-size:13px;color:var(--muted);white-space:nowrap}
+.cols{list-style:none;margin:0;padding:6px 12px}
+.cols li{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;padding:3px 0;border-bottom:1px dotted var(--line);font-size:14px}
+.cols li:last-child{border:0}
+.cols .cn{font-family:"JetBrains Mono",monospace;font-weight:600}
+.cols .ct{color:var(--muted);font-size:13px}
+.tag{font-size:11.5px;font-weight:700;border-radius:4px;padding:0 5px;border:1px solid}
+.tag.pk{background:var(--hl);border-color:var(--ink)}
+.tag.fk{color:var(--blue);border-color:var(--blue)}
+.tag.nn,.tag.uq{color:var(--muted);border-color:var(--line)}
+.tbl details{padding:0 12px 8px;font-size:13px}
+.tbl summary{cursor:pointer;color:var(--muted);padding:4px 0}
+.tbl details pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0;font-size:12.5px;background:var(--code);padding:8px;border-radius:6px}
+.dia{position:relative;padding:6px 0 4px}
+.dia svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;color:var(--blue)}
+.dia svg path{fill:none;stroke:currentColor;stroke-width:1.6}
+.nv{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:40px}
+.nv:last-of-type{margin-bottom:14px}
+.cx{flex:1 1 130px;max-width:196px;border:1.5px solid var(--ink);border-radius:8px;background:var(--bg);padding:0;text-align:left;cursor:pointer;overflow:hidden}
+.cx:hover{box-shadow:0 0 0 3px var(--hl)}
+.cx:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.cx .cab{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;align-items:baseline;background:var(--hl);padding:5px 8px;border-bottom:1px solid var(--ink)}
+.cx .cab b{font:600 14px "JetBrains Mono",monospace;overflow-wrap:anywhere;flex:1 1 auto}
+.cx .cab span{font-size:12px;white-space:nowrap}
+.cx ul{list-style:none;margin:0;padding:4px 8px 6px;font-size:12.5px}
+.cx li{display:flex;flex-wrap:wrap;gap:2px 5px;align-items:baseline;padding:1px 0}
+.cx li .tag{flex:none;white-space:nowrap}
+.cx li .ct{white-space:nowrap}
+.cx li .mono{font-size:12px;overflow-wrap:anywhere}
+.resumo{margin-top:6px}
+.resumo td,.resumo th{white-space:normal}
+.resumo td:first-child{font-family:"JetBrains Mono",monospace;white-space:nowrap}
+.hist{list-style:none;margin:0;padding:0}
+.hist li{border-bottom:1px solid var(--line)}
+.hist button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 4px;cursor:pointer}
+.hist button:hover{background:var(--panel)}
+.hist pre{margin:2px 0 0;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:4.6em;overflow:hidden}
+.hist .meta{font-size:12.5px;color:var(--muted)}
+.hist .meta b{color:var(--ok)}
+.hist .meta b.e{color:var(--red)}
+.ajuda{font-size:14px;color:var(--muted);margin-top:14px}
+.ajuda summary{cursor:pointer;font-weight:700;color:var(--ink);padding:6px 0}
+.ajuda li{margin:3px 0}
+#carregando{padding:28px max(4vw,16px);font-size:18px}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);max-width:min(440px,92vw);padding:20px}
+dialog::backdrop{background:rgb(0 0 0/.45)}
+dialog h3{margin:0 0 8px}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;transition:transform .3s;z-index:9;max-width:90vw}
+#toast.on{transform:translateX(-50%)}
+@media(prefers-reduced-motion:reduce){#toast,.prog .trilho i{transition:none}}
+@media(max-width:600px){.tab{font-size:14.5px;padding:10px 4px}.aba{min-width:118px;padding:8px 10px}.aba b{font-size:16px}.barra .dica{margin-left:0;width:100%}.exb{padding-left:12px}textarea#sql{min-height:170px}table{font-size:13px}th,td{padding:5px 7px}}
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="linha1">
+    <div>
+      <h1>Treino SQL</h1>
+      <p class="sub">Três bancos pequenos para praticar do zero: escreva a consulta, execute e confira com o gabarito.</p>
+    </div>
+    <div class="acoes">
+      <span class="salvo" id="salvo">Preparando…</span>
+      <button class="btn perigo" id="resetar" type="button">Resetar banco</button>
+    </div>
+  </div>
+  <div class="abas" role="tablist" id="abas"></div>
+</header>
+<div id="carregando">Carregando o SQLite no navegador… (na primeira vez baixa cerca de 1 MB)</div>
+<main id="app" hidden>
+  <section aria-label="Editor e resultados" style="display:grid;gap:14px">
+    <div class="folha">
+      <div class="folha-top"><span id="ondeestou">Banco: Escola</span><span>Sintaxe do SQLite · aceita YEAR(), MONTH(), DAY(), DATEDIFF() e CURDATE() do MySQL</span></div>
+      <label for="sql" hidden>Editor de SQL</label>
+      <textarea id="sql" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
+      <div class="barra">
+        <button class="btn pri" id="executar" type="button">Executar</button>
+        <button class="btn" id="limpar" type="button">Limpar</button>
+        <span class="dica"><kbd>Ctrl</kbd>+<kbd>Enter</kbd> executa · com um trecho selecionado, executa só ele</span>
+      </div>
+    </div>
+    <div id="saida"><div class="vazio">O resultado aparece aqui. Comece por um exercício ao lado, ou clique no nome de uma tabela no Esquema para ver os dados.</div></div>
+  </section>
+  <aside class="lado" aria-label="Exercícios, esquema e histórico">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" data-p="ex" aria-selected="true" type="button">Exercícios</button>
+      <button class="tab" role="tab" data-p="esq" aria-selected="false" type="button">Esquema</button>
+      <button class="tab" role="tab" data-p="dia" aria-selected="false" type="button">Diagrama</button>
+      <button class="tab" role="tab" data-p="hist" aria-selected="false" type="button">Histórico</button>
+    </div>
+    <div class="painel" id="p-ex"></div>
+    <div class="painel" id="p-esq" hidden></div>
+    <div class="painel" id="p-dia" hidden></div>
+    <div class="painel" id="p-hist" hidden></div>
+  </aside>
+</main>
+<dialog id="dlg">
+  <h3>Resetar o banco?</h3>
+  <p id="dlg-txt">Todas as tabelas voltam aos dados originais. Tabelas, views e linhas que você criou ou mudou neste banco serão perdidas. O histórico e o progresso dos exercícios ficam.</p>
+  <div class="acoes" style="justify-content:flex-end">
+    <button class="btn" id="dlg-nao" type="button">Cancelar</button>
+    <button class="btn pri" id="dlg-sim" type="button">Resetar</button>
+  </div>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="application/json" id="dados">__DADOS__</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.13.0/sql-wasm.js"></script>
+<script>
+{
+const CDN = 'https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.13.0/';
+const D = JSON.parse(document.getElementById('dados').textContent);
+const NOMES = Object.keys(D);
+const $ = s => document.querySelector(s);
+const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>');
+let SQL, atual = 'escola', painel = 'ex', aberto = null, uid = null, rdb = null;
+const seed = {}, dbs = {}, mexeu = {}, abertos = {};
+let meta = {hist: {}, feitos: {}, at: 0};
+NOMES.forEach(n => { meta.hist[n] = []; meta.feitos[n] = {}; });
+
+/* ---------- armazenamento local (IndexedDB) ---------- */
+let idbP = null;
+function idb() {
+  if (!idbP) idbP = new Promise((ok, no) => {
+    try { const r = indexedDB.open('treino-sql', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); } catch (e) { no(e); }
+  });
+  return idbP;
+}
+async function idbGet(k) { try { const d = await idb(); return await new Promise(ok => { const r = d.transaction('kv').objectStore('kv').get(k); r.onsuccess = () => ok(r.result); r.onerror = () => ok(undefined); }); } catch (e) { return undefined; } }
+async function idbSet(k, v) { try { const d = await idb(); await new Promise(ok => { const t = d.transaction('kv', 'readwrite'); t.objectStore('kv').put(v, k); t.oncomplete = ok; t.onerror = ok; }); return true; } catch (e) { return false; } }
+
+/* ---------- compactação para salvar na conta ---------- */
+async function gz(bytes, dir) {
+  const s = new Blob([bytes]).stream().pipeThrough(dir ? new CompressionStream('gzip') : new DecompressionStream('gzip'));
+  return new Uint8Array(await new Response(s).arrayBuffer());
+}
+function b64(u8) { let s = ''; for (let i = 0; i < u8.length; i += 32768) s += String.fromCharCode.apply(null, u8.subarray(i, i + 32768)); return btoa(s); }
+function unb64(s) { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+
+/* ---------- SQLite ---------- */
+function preparar(db) {
+  db.run('PRAGMA foreign_keys = ON');
+  const dt = v => v == null ? null : new Date(String(v).slice(0, 10) + 'T00:00:00Z');
+  const ok = d => d && !isNaN(d);
+  db.create_function('YEAR', v => { const d = dt(v); return ok(d) ? d.getUTCFullYear() : null; });
+  db.create_function('MONTH', v => { const d = dt(v); return ok(d) ? d.getUTCMonth() + 1 : null; });
+  db.create_function('DAY', v => { const d = dt(v); return ok(d) ? d.getUTCDate() : null; });
+  db.create_function('DATEDIFF', (a, b) => { const x = dt(a), y = dt(b); return ok(x) && ok(y) ? Math.round((x - y) / 864e5) : null; });
+  db.create_function('CURDATE', () => { const h = new Date(); return h.getFullYear() + '-' + String(h.getMonth() + 1).padStart(2, '0') + '-' + String(h.getDate()).padStart(2, '0'); });
+  return db;
+}
+const abrir = bytes => preparar(new SQL.Database(bytes));
+function tipoCmd(sql) { const m = sql.replace(/^(\s|--[^\n]*\n?|\/\*[\s\S]*?\*\/)+/, '').match(/^\w+/); return m ? m[0].toUpperCase() : ''; }
+function executar(db, sql) {
+  const r = {sets: [], msgs: [], erro: null, n: 0, altera: false};
+  let noLaco = false;
+  try {
+    for (const st of db.iterateStatements(sql)) {
+      r.n++; noLaco = true;
+      const txt = st.getSQL().trim(), cols = st.getColumnNames(), rows = [];
+      while (st.step()) rows.push(st.get());
+      const t = tipoCmd(txt);
+      if (cols.length) r.sets.push({cols, rows, sql: txt});
+      else r.msgs.push({t, sql: txt, m: /^(INSERT|UPDATE|DELETE|REPLACE)$/.test(t) ? db.getRowsModified() : null});
+      if (!/^(SELECT|EXPLAIN|VALUES|WITH)$/.test(t) || (t === 'WITH' && !cols.length)) r.altera = true;
+      noLaco = false;
+    }
+  } catch (e) { r.erro = String(e.message || e); if (!noLaco) r.n++; }
+  return r;
+}
+
+/* ---------- mensagens de erro em português ---------- */
+function explicar(m) {
+  let x;
+  if ((x = m.match(/near "([^"]+)": syntax error/))) {
+    if (/^(GRANT|REVOKE|ROLE|IDENTIFIED)$/i.test(x[1]) || /CREATE\s+(ROLE|USER)/i.test(m)) return 'O SQLite não tem GRANT, REVOKE nem CREATE ROLE/USER (são do MySQL). Treine esses comandos no papel; o resto da prova dá para praticar aqui.';
+    return `Erro de sintaxe perto de “${x[1]}”. Procure vírgula sobrando ou faltando, parêntese sem fechar, aspas erradas ou palavra-chave fora de ordem (a ordem é SELECT, FROM, JOIN, WHERE, GROUP BY, HAVING, ORDER BY, LIMIT).`;
+  }
+  if (/incomplete input/.test(m)) return 'O comando terminou no meio: falta fechar parêntese ou aspas, ou completar a cláusula.';
+  if ((x = m.match(/no such table: (\S+)/))) return `A tabela ${x[1]} não existe neste banco. Confira o nome no Esquema e se você está no banco certo.`;
+  if ((x = m.match(/no such column: (\S+)/))) return `A coluna ${x[1]} não existe. Confira o nome no Esquema e o apelido da tabela (ex.: a.nome). Texto vai entre aspas simples: 'Campinas'.`;
+  if ((x = m.match(/ambiguous column name: (\S+)/))) return `A coluna ${x[1]} existe em mais de uma tabela do JOIN. Escreva com o apelido, por exemplo t.${x[1].split('.').pop()}.`;
+  if ((x = m.match(/no such function: (\S+)/))) return `A função ${x[1]} não existe no SQLite. Para datas use strftime('%Y', data) ou julianday(d1) - julianday(d2).`;
+  if ((x = m.match(/UNIQUE constraint failed: (.+)/))) return `Já existe uma linha com esse valor em ${x[1]} (restrição UNIQUE ou PRIMARY KEY).`;
+  if ((x = m.match(/NOT NULL constraint failed: (.+)/))) return `${x[1]} é obrigatória (NOT NULL) e ficou sem valor.`;
+  if ((x = m.match(/CHECK constraint failed: (.+)/))) return `O valor desrespeita a regra CHECK: ${x[1]}.`;
+  if (/FOREIGN KEY constraint failed/.test(m)) return 'Chave estrangeira: o valor não existe na tabela referenciada, ou você está apagando ou mudando uma linha que outra tabela ainda usa.';
+  if ((x = m.match(/(table|view|index) (\S+) already exists/))) return `Já existe ${x[1] === 'view' ? 'uma view' : x[1] === 'index' ? 'um índice' : 'uma tabela'} chamada ${x[2]}. Use outro nome, apague com DROP ou clique em Resetar banco.`;
+  if (/misuse of aggregate/.test(m)) return 'Função de agregação (COUNT, SUM, AVG…) em lugar errado. No WHERE não pode: filtre grupos com HAVING.';
+  if (/misuse of window function/.test(m)) return 'Função de janela em lugar errado. Ela não pode ir no WHERE: calcule numa CTE (WITH) e filtre por fora.';
+  if (/values for \d+ columns/.test(m)) return 'O INSERT tem quantidade de valores diferente da quantidade de colunas.';
+  if (/sub-select returns \d+ columns/.test(m)) return 'A subconsulta devolve mais de uma coluna num lugar onde só cabe uma.';
+  if (/do not have the same number of result columns/.test(m)) return 'Os SELECTs do UNION precisam ter a mesma quantidade de colunas.';
+  if (/Cannot add a NOT NULL column with default value NULL/i.test(m)) return 'Para adicionar uma coluna NOT NULL numa tabela que já tem linhas, informe um DEFAULT.';
+  if (/duplicate column name/.test(m)) return 'Esse nome de coluna já existe na tabela.';
+  if (/cannot (start|commit)/.test(m)) return 'Problema de transação: confira os BEGIN e COMMIT.';
+  return 'A mensagem original acima costuma apontar o trecho exato do problema.';
+}
+
+/* ---------- renderização dos resultados ---------- */
+function celula(v) {
+  if (v === null || v === undefined) return '<td class="nulo">NULL</td>';
+  if (typeof v === 'number') return `<td class="n">${esc(Number.isInteger(v) ? v : +v.toPrecision(12))}</td>`;
+  if (v instanceof Uint8Array) return `<td class="nulo">(blob ${v.length} bytes)</td>`;
+  return `<td>${esc(v)}</td>`;
+}
+function tabela(s, max) {
+  const lim = Math.min(s.rows.length, max);
+  return `<div class="scroll"><table><thead><tr>${s.cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${
+    s.rows.slice(0, lim).map(r => `<tr>${r.map(celula).join('')}</tr>`).join('')}</tbody></table></div>${
+    s.rows.length > lim ? `<div class="vazio" style="border:0;padding:8px 12px">Mostrando ${lim} de ${s.rows.length} linhas.</div>` : ''}`;
+}
+const plural = (n, a, b) => `${n} ${n === 1 ? a : b}`;
+function msgCmd(m) {
+  if (m.m !== null) return `${m.t}: ${plural(m.m, 'linha afetada', 'linhas afetadas')}`;
+  const nomes = {CREATE: 'Criado com sucesso', ALTER: 'Estrutura alterada', DROP: 'Removido', BEGIN: 'Transação iniciada', COMMIT: 'Transação confirmada', ROLLBACK: 'Transação desfeita', PRAGMA: 'PRAGMA executado'};
+  return nomes[m.t] || `${m.t || 'Comando'} executado`;
+}
+function mostrar(r, ms) {
+  let h = '';
+  if (r.erro) h += `<div class="erro"><h3>Erro no SQL${r.n > 1 ? ` (no ${r.n}º comando)` : ''}</h3><pre>${esc(r.erro)}</pre><p>${esc(explicar(r.erro))}</p>${r.n > 1 ? '<p>Os comandos antes dele já foram executados.</p>' : ''}</div>`;
+  if (r.msgs.length) h += `<div class="msg">${r.msgs.map(m => esc(msgCmd(m))).join('<br>')}<small>Alterações salvas automaticamente.</small></div>`;
+  r.sets.slice(-4).forEach(s => {
+    h += `<div class="res"><div class="res-top"><span class="conta"><mark>${plural(s.rows.length, 'linha', 'linhas')}</mark> · ${plural(s.cols.length, 'coluna', 'colunas')}</span><code>${esc(s.sql.replace(/\s+/g, ' ').slice(0, 90))}</code></div>${tabela(s, 500)}</div>`;
+  });
+  if (r.sets.length > 4) h = `<div class="vazio">Mostrando os 4 últimos resultados de ${r.sets.length}.</div>` + h;
+  if (!h) h = '<div class="vazio">Nada para executar.</div>';
+  $('#saida').innerHTML = h;
+}
+
+/* ---------- ações principais ---------- */
+function rodar() {
+  const ta = $('#sql');
+  const sel = ta.value.slice(ta.selectionStart, ta.selectionEnd);
+  const sql = sel.trim() ? sel : ta.value;
+  if (!sql.trim()) { $('#saida').innerHTML = '<div class="vazio">Escreva um comando SQL no editor primeiro.</div>'; return; }
+  const t0 = performance.now();
+  const r = executar(dbs[atual], sql);
+  mostrar(r, performance.now() - t0);
+  const ult = r.sets[r.sets.length - 1];
+  meta.hist[atual].unshift({sql: sql.trim(), at: Date.now(), ok: !r.erro, l: ult ? ult.rows.length : null});
+  meta.hist[atual] = meta.hist[atual].slice(0, 80);
+  if (r.altera || r.msgs.length) { mexeu[atual] = true; salvarBanco(atual); renderEsquema(); renderDiagrama(); }
+  salvarMeta();
+  if (painel === 'hist') renderHist();
+  renderAbas();
+}
+
+/* ---------- conferir com o gabarito (sempre numa cópia limpa) ---------- */
+function rodarLimpo(sql, check) {
+  const d = abrir(seed[atual]);
+  try {
+    const r = executar(d, sql);
+    if (r.erro) return {erro: r.erro};
+    if (check) { const c = executar(d, check); if (c.erro) return {erro: c.erro, check: true}; return {set: c.sets[c.sets.length - 1]}; }
+    return {set: r.sets[r.sets.length - 1]};
+  } finally { d.close(); }
+}
+const norm = v => { if (v === null || v === undefined) return null; if (typeof v === 'string' && /^-?\d+(\.\d+)?$/.test(v.trim())) v = +v; return typeof v === 'number' ? Math.round(v * 100) / 100 : String(v); };
+function conferir(i) {
+  const e = D[atual].ex[i];
+  const meu = $('#sql').value;
+  const fb = $(`#fb-${i}`);
+  let st = 'nao', txt = '', det = '';
+  if (!meu.trim()) { txt = 'O editor está vazio. Escreva sua resposta lá e clique em Conferir.'; }
+  else {
+    const g = rodarLimpo(e.s, e.c), u = rodarLimpo(meu, e.c);
+    if (u.erro) { txt = u.check ? 'Seu SQL rodou, mas a estrutura esperada não foi criada.' : 'Seu SQL deu erro.'; det = u.erro + ' — ' + explicar(u.erro); }
+    else if (!u.set) { txt = 'Seu SQL não devolveu nenhum resultado. Termine com um SELECT.'; }
+    else {
+      const G = g.set.rows.map(r => JSON.stringify(r.map(norm))), U = u.set.rows.map(r => JSON.stringify(r.map(norm)));
+      if (u.set.cols.length !== g.set.cols.length) { txt = `O gabarito tem ${plural(g.set.cols.length, 'coluna', 'colunas')} e o seu resultado tem ${u.set.cols.length}.`; det = 'Esperado: ' + g.set.cols.join(', '); }
+      else if (U.length !== G.length) { txt = `O gabarito devolve ${plural(G.length, 'linha', 'linhas')} e o seu devolve ${U.length}.`; det = 'Confira o WHERE, os JOINs (INNER × LEFT) e o HAVING.'; }
+      else {
+        const gs = [...G].sort(), us = [...U].sort();
+        if (gs.join('\n') !== us.join('\n')) {
+          txt = 'Mesma quantidade de linhas, mas os valores são diferentes.';
+          const falta = gs.find(x => !us.includes(x));
+          det = falta ? 'Uma linha esperada que não está no seu resultado: ' + JSON.parse(falta).map(v => v === null ? 'NULL' : v).join(' | ') : '';
+        } else if (e.o && G.join('\n') !== U.join('\n')) { st = 'quase'; txt = 'As linhas estão certas, mas a ordem não. Confira o ORDER BY.'; }
+        else { st = 'ok'; txt = 'Certo! Seu resultado é igual ao do gabarito.'; det = e.c ? 'A verificação rodou numa cópia limpa do banco.' : ''; }
+      }
+    }
+  }
+  fb.className = 'fb ' + st; fb.hidden = false;
+  fb.innerHTML = esc(txt) + (det ? `<small>${esc(det)}</small>` : '');
+  const ant = meta.feitos[atual][i];
+  if (st === 'ok' || (st === 'quase' && ant !== 'ok')) { meta.feitos[atual][i] = st; salvarMeta(); }
+  const card = $(`#ex-${i}`); if (card) card.dataset.st = meta.feitos[atual][i] || '';
+  renderProg(); renderAbas();
+}
+
+/* ---------- painéis ---------- */
+function renderAbas() {
+  $('#abas').innerHTML = NOMES.map(n => {
+    const f = Object.values(meta.feitos[n]).filter(v => v === 'ok').length;
+    return `<button class="aba" role="tab" type="button" data-b="${n}" aria-selected="${n === atual}"><b>${esc(D[n].nome)}</b><span>${esc(D[n].desc)} · ${f}/20 feitos</span></button>`;
+  }).join('');
+  $('#ondeestou').textContent = 'Banco: ' + D[atual].nome;
+}
+function renderProg() {
+  const f = Object.values(meta.feitos[atual]).filter(v => v === 'ok').length;
+  const p = $('#prog'); if (!p) return;
+  p.querySelector('i').style.width = (f / 20 * 100) + '%';
+  p.querySelector('span').textContent = `${f} de 20 resolvidos`;
+}
+function renderEx() {
+  const ex = D[atual].ex;
+  $('#p-ex').innerHTML = `<div class="prog" id="prog"><span></span><div class="trilho"><i></i></div></div>` + ex.map((e, i) => `
+    <div class="ex${aberto === i ? ' aberto' : ''}" id="ex-${i}" data-st="${meta.feitos[atual][i] || ''}">
+      <button class="exh" type="button" data-i="${i}" aria-expanded="${aberto === i}">
+        <span class="num">${i + 1}</span>
+        <span class="tt"><b>${esc(e.t)}</b><span class="nivel">${esc(e.n)}</span></span>
+        ${e.a ? '<span class="chip ddl">altera</span>' : ''}
+      </button>
+      ${aberto === i ? `<div class="exb">
+        <p>${fmt(e.e)}</p>
+        ${e.a ? `<div class="aviso">${esc(e.a)}</div>` : ''}
+        <div class="acoes"><button class="btn pri peq" type="button" data-conf="${i}">Conferir minha resposta</button>
+        <button class="btn peq" type="button" data-gab="${i}">${abertos[atual + i] ? 'Esconder gabarito' : 'Ver gabarito'}</button></div>
+        <div class="fb" id="fb-${i}" hidden></div>
+        ${abertos[atual + i] ? `<div class="gab"><pre>${esc(e.s)}</pre>${e.m ? `<p class="nota">${fmt(e.m)}</p>` : ''}<button class="btn peq" type="button" data-usar="${i}">Copiar para o editor</button></div>` : ''}
+      </div>` : ''}
+    </div>`).join('') + `
+    <details class="ajuda"><summary>SQLite aqui × MySQL na prova</summary><ul>
+      <li>Chave automática: aqui <code>INTEGER PRIMARY KEY</code>; no MySQL <code>INT AUTO_INCREMENT PRIMARY KEY</code>.</li>
+      <li>Ano de uma data: aqui <code>strftime('%Y', d)</code> (ou YEAR, que este treino aceita); no MySQL <code>YEAR(d)</code>.</li>
+      <li>Dias entre datas: aqui <code>julianday(a) - julianday(b)</code> (ou DATEDIFF); no MySQL <code>DATEDIFF(a, b)</code>.</li>
+      <li><code>GRANT</code>, <code>REVOKE</code> e <code>CREATE ROLE</code> não existem no SQLite: pratique no papel. Ex.: <code>CREATE ROLE leitor; GRANT SELECT ON loja.* TO leitor; GRANT leitor TO 'ana'@'localhost';</code></li>
+      <li>Datas são texto no formato <code>'AAAA-MM-DD'</code>, nos dois bancos.</li>
+    </ul></details>`;
+  renderProg();
+}
+function renderEsquema() {
+  if (painel !== 'esq') return;
+  const db = dbs[atual];
+  const q = (s) => { const r = db.exec(s); return r[0] ? r[0].values : []; };
+  const id = s => '"' + String(s).replace(/"/g, '""') + '"';
+  const lit = s => "'" + String(s).replace(/'/g, "''") + "'";
+  const objs = q("SELECT name, type, sql FROM sqlite_master WHERE type IN ('table','view') AND name NOT LIKE 'sqlite_%' ORDER BY type, rowid");
+  $('#p-esq').innerHTML = `<p class="nivel" style="margin:0 0 10px">Clique no nome para ver as primeiras linhas. PK = chave primária, FK = chave estrangeira, NN = NOT NULL, UQ = UNIQUE.</p>` + objs.map(([nome, tipo, ddl]) => {
+    let n = '?'; try { n = q(`SELECT COUNT(*) FROM ${id(nome)}`)[0][0]; } catch (e) {}
+    const cols = q(`SELECT name, type, "notnull", pk, dflt_value FROM pragma_table_info(${lit(nome)})`);
+    const fks = {}; q(`SELECT "from", "table", "to" FROM pragma_foreign_key_list(${lit(nome)})`).forEach(([f, t, to]) => fks[f] = `${t}.${to || 'id'}`);
+    const uq = {}, uqc = [];
+    q(`SELECT name FROM pragma_index_list(${lit(nome)}) WHERE "unique" = 1 AND origin <> 'pk'`).forEach(([ix]) => {
+      const cs = q(`SELECT name FROM pragma_index_info(${lit(ix)})`).map(r => r[0]);
+      if (cs.length === 1) uq[cs[0]] = 1; else uqc.push(cs.join(', '));
+    });
+    return `<div class="tbl"><h4><button type="button" data-ver="${esc(nome)}">${esc(nome)}</button><span>${tipo === 'view' ? 'view · ' : ''}${plural(n, 'linha', 'linhas')}</span></h4>
+      <ul class="cols">${cols.map(([c, t, nn, pk, df]) => `<li><span class="cn">${esc(c)}</span><span class="ct">${esc(t || '—')}</span>${pk ? '<span class="tag pk">PK</span>' : ''}${fks[c] ? `<span class="tag fk">FK → ${esc(fks[c])}</span>` : ''}${nn && !pk ? '<span class="tag nn">NN</span>' : ''}${uq[c] ? '<span class="tag uq">UQ</span>' : ''}${df !== null ? `<span class="ct">padrão ${esc(df)}</span>` : ''}</li>`).join('')}
+      ${uqc.map(u => `<li><span class="tag uq">UQ</span><span class="ct">(${esc(u)}) juntos</span></li>`).join('')}</ul>
+      <details><summary>Ver o CREATE ${tipo === 'view' ? 'VIEW' : 'TABLE'}</summary><pre>${esc(ddl || '')}</pre></details></div>`;
+  }).join('');
+}
+function quando(t) { const d = new Date(t); return d.toLocaleDateString('pt-BR', {day: '2-digit', month: '2-digit'}) + ' ' + d.toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit'}); }
+function renderHist() {
+  const h = meta.hist[atual];
+  $('#p-hist').innerHTML = h.length ? `<div class="acoes" style="justify-content:space-between;margin-bottom:8px"><span class="nivel">Clique para trazer de volta ao editor.</span><button class="btn peq" type="button" id="limpahist">Limpar histórico</button></div><ul class="hist">${h.map((x, i) => `<li><button type="button" data-h="${i}"><span class="meta">${quando(x.at)} · ${x.ok ? `<b>ok</b>${x.l !== null ? ' · ' + plural(x.l, 'linha', 'linhas') : ''}` : '<b class="e">erro</b>'}</span><pre>${esc(x.sql)}</pre></button></li>`).join('')}</ul>` : '<div class="vazio">Nenhuma consulta executada neste banco ainda.</div>';
+}
+function renderDiagrama() {
+  if (painel !== 'dia') return;
+  const db = dbs[atual];
+  const q = s => { const r = db.exec(s); return r[0] ? r[0].values : []; };
+  const lit = s => "'" + String(s).replace(/'/g, "''") + "'";
+  const idf = s => '"' + String(s).replace(/"/g, '""') + '"';
+  const ts = q("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY rowid").map(r => r[0]);
+  const vs = q("SELECT name FROM sqlite_master WHERE type = 'view' ORDER BY rowid").map(r => r[0]);
+  const info = {};
+  ts.forEach(t => {
+    let n = '?'; try { n = q(`SELECT COUNT(*) FROM ${idf(t)}`)[0][0]; } catch (e) {}
+    info[t] = {n, pk: q(`SELECT name FROM pragma_table_info(${lit(t)}) WHERE pk > 0 ORDER BY pk`).map(r => r[0]),
+      fks: q(`SELECT "from", "table" FROM pragma_foreign_key_list(${lit(t)})`).map(([f, tb]) => ({f, tb}))};
+  });
+  const nivel = {};
+  const calc = (t, vis) => {
+    if (nivel[t] !== undefined) return nivel[t];
+    if (vis.has(t)) return 0; vis.add(t);
+    let l = 0; info[t].fks.forEach(k => { if (k.tb !== t && info[k.tb]) l = Math.max(l, calc(k.tb, vis) + 1); });
+    return nivel[t] = l;
+  };
+  ts.forEach(t => calc(t, new Set()));
+  const max = Math.max(0, ...Object.values(nivel));
+  const caixa = t => `<button class="cx" type="button" data-ver="${esc(t)}"><span class="cab"><b>${esc(t)}</b><span>${plural(info[t].n, 'linha', 'linhas')}</span></span><ul>${
+    info[t].pk.map(c => `<li><span class="tag pk">PK</span><span class="mono">${esc(c)}</span></li>`).join('')}${
+    info[t].fks.map(k => `<li><span class="tag fk">FK</span><span class="mono">${esc(k.f)}</span><span class="ct">→ ${k.tb === t ? 'ela mesma' : esc(k.tb)}</span></li>`).join('')}</ul></button>`;
+  let h = `<p class="nivel" style="margin:0 0 8px">Cada seta sai da chave estrangeira (FK) e aponta para a tabela que ela referencia. As tabelas de cima não dependem de ninguém. Clique numa caixa para ver os dados.</p><div class="dia" id="dia"><svg aria-hidden="true"></svg>`;
+  for (let l = 0; l <= max; l++) h += `<div class="nv">${ts.filter(t => nivel[t] === l).map(caixa).join('')}</div>`;
+  h += `</div><div class="scroll resumo"><table><thead><tr><th>Tabela</th><th>Linhas</th><th>Liga com</th></tr></thead><tbody>${ts.map(t => {
+    const alvos = [...new Set(info[t].fks.map(k => k.tb === t ? 'ela mesma' : k.tb))];
+    return `<tr><td>${esc(t)}</td><td class="n">${esc(info[t].n)}</td><td>${alvos.length ? esc(alvos.join(', ')) : '—'}</td></tr>`;
+  }).join('')}</tbody></table></div>${vs.length ? `<p class="nivel">Views: ${vs.map(v => `<code>${esc(v)}</code>`).join(' ')}</p>` : ''}`;
+  $('#p-dia').innerHTML = h;
+  ligacoes();
+}
+function ligacoes() {
+  const c = document.getElementById('dia'); if (!c || !c.offsetWidth) return;
+  const R = c.getBoundingClientRect(), svg = c.querySelector('svg');
+  const bx = {}; c.querySelectorAll('.cx').forEach(b => bx[b.dataset.ver] = b.getBoundingClientRect());
+  const arestas = [];
+  c.querySelectorAll('.cx').forEach(b => b.querySelectorAll('li .ct').forEach(s => {
+    const alvo = s.textContent.replace('→', '').trim();
+    if (bx[alvo] && alvo !== b.dataset.ver) arestas.push([b.dataset.ver, alvo]);
+  }));
+  const saidas = {}, entradas = {};
+  arestas.forEach(([a, b]) => { (saidas[a] = saidas[a] || []).push(b); (entradas[b] = entradas[b] || []).push(a); });
+  const px = (r, i, n) => r.left - R.left + r.width * (i + 1) / (n + 1);
+  const ps = arestas.map(([a, b]) => {
+    const ra = bx[a], rb = bx[b];
+    const x1 = px(ra, saidas[a].indexOf(b), saidas[a].length), y1 = ra.top - R.top;
+    const x2 = px(rb, entradas[b].indexOf(a), entradas[b].length), y2 = rb.bottom - R.top + 1;
+    const m = (y1 + y2) / 2;
+    return `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)} C${x1.toFixed(1)} ${m.toFixed(1)} ${x2.toFixed(1)} ${m.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" marker-end="url(#seta)"/>`;
+  }).join('');
+  svg.innerHTML = `<defs><marker id="seta" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" style="fill:currentColor;stroke:none"/></marker></defs>${ps}`;
+}
+const roDia = new ResizeObserver(() => ligacoes());
+function renderPainel() {
+  document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.p === painel));
+  ['ex', 'esq', 'dia', 'hist'].forEach(p => $('#p-' + p).hidden = p !== painel);
+  if (painel === 'ex') renderEx(); else if (painel === 'esq') renderEsquema(); else if (painel === 'dia') renderDiagrama(); else renderHist();
+}
+let pronto = false;
+function trocarBanco(n) {
+  if (pronto) guardarRascunho();
+  pronto = true;
+  atual = n; aberto = null;
+  let r = ''; try { r = localStorage.getItem('rasc-' + n) || ''; } catch (e) {}
+  $('#sql').value = r || D[n].inicio;
+  $('#saida').innerHTML = `<div class="vazio">Você está no banco ${esc(D[n].nome)}. ${esc(D[n].desc)}. Veja as tabelas na aba Esquema.</div>`;
+  renderAbas(); renderPainel();
+  try { localStorage.setItem('banco-atual', n); } catch (e) {}
+}
+function guardarRascunho() { try { localStorage.setItem('rasc-' + atual, $('#sql').value); } catch (e) {} }
+
+/* ---------- salvar ---------- */
+const timers = {}, filas = {};
+function status(t) { $('#salvo').textContent = t; }
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(timers.toast); timers.toast = setTimeout(() => el.classList.remove('on'), 2600); }
+function remoto(chave, corpo) {
+  if (!rdb || !uid) return Promise.resolve(false);
+  const ant = filas[chave] || Promise.resolve();
+  const p = ant.then(() => rdb.doc(`data/users/${uid}/${chave}`).set(corpo)).then(() => true, () => false);
+  filas[chave] = p; return p;
+}
+function salvarBanco(n) {
+  clearTimeout(timers['b' + n]);
+  status('Salvando…');
+  timers['b' + n] = setTimeout(async () => {
+    const at = Date.now();
+    const bytes = dbs[n].export(); preparar(dbs[n]);
+    const loc = await idbSet('b:' + n, {bytes, at});
+    let nuv = false;
+    if (rdb && uid) { try { nuv = await remoto('b_' + n, {z: b64(await gz(bytes, true)), at}); } catch (e) {} }
+    status(nuv ? 'Salvo na sua conta' : loc ? 'Salvo neste aparelho' : 'Não foi possível salvar');
+  }, 600);
+}
+function salvarMeta() {
+  meta.at = Date.now();
+  clearTimeout(timers.meta);
+  timers.meta = setTimeout(async () => {
+    await idbSet('meta', meta);
+    if (rdb && uid) remoto('meta', JSON.parse(JSON.stringify(meta)));
+  }, 1200);
+}
+
+/* ---------- conta (sincroniza entre aparelhos) ---------- */
+async function conectarConta() {
+  try {
+    if (!window.claude || !window.claude.use) return;
+    const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]);
+    if (!db || !user) return;
+    const id = await user.id(); if (!id) return;
+    rdb = db; uid = id;
+    const lim = new Promise(ok => setTimeout(() => ok('tempo'), 10000));
+    const ler = k => Promise.race([db.doc(`data/users/${uid}/${k}`).get().catch(() => null), lim]);
+    const m = await ler('meta');
+    if (m && m.exists) {
+      const r = m.data();
+      if (r.at > meta.at) {
+        NOMES.forEach(n => {
+          if (r.hist && Array.isArray(r.hist[n])) { const vis = new Set(meta.hist[n].map(x => x.at)); meta.hist[n] = meta.hist[n].concat(r.hist[n].filter(x => !vis.has(x.at))).sort((a, b) => b.at - a.at).slice(0, 80); }
+          if (r.feitos && r.feitos[n]) for (const [k, v] of Object.entries(r.feitos[n])) if (v === 'ok' || !meta.feitos[n][k]) meta.feitos[n][k] = v === 'ok' ? 'ok' : 'quase';
+        });
+        meta.at = r.at; idbSet('meta', meta);
+      }
+    }
+    let trouxe = false;
+    for (const n of NOMES) {
+      const s = await ler('b_' + n);
+      if (!s || !s.exists || mexeu[n]) continue;
+      const r = s.data(), loc = await idbGet('b:' + n);
+      if (r.z && r.at > ((loc && loc.at) || 0)) {
+        try { const bytes = await gz(unb64(r.z), false); const novo = abrir(bytes); dbs[n].close(); dbs[n] = novo; idbSet('b:' + n, {bytes, at: r.at}); trouxe = true; } catch (e) {}
+      }
+    }
+    status('Salvo na sua conta');
+    renderAbas(); renderPainel();
+    if (trouxe) toast('Seus bancos foram atualizados com o que estava salvo na sua conta.');
+  } catch (e) {}
+}
+
+/* ---------- eventos ---------- */
+function ligar() {
+  $('#executar').onclick = rodar;
+  $('#limpar').onclick = () => { $('#sql').value = ''; $('#sql').focus(); guardarRascunho(); };
+  const ta = $('#sql');
+  ta.addEventListener('keydown', ev => {
+    if ((ev.ctrlKey || ev.metaKey) && ev.key === 'Enter') { ev.preventDefault(); rodar(); }
+    else if (ev.key === 'Tab' && !ev.shiftKey) { ev.preventDefault(); ta.setRangeText('  ', ta.selectionStart, ta.selectionEnd, 'end'); }
+  });
+  ta.addEventListener('input', () => { clearTimeout(timers.r); timers.r = setTimeout(guardarRascunho, 500); });
+  $('#abas').onclick = ev => { const b = ev.target.closest('[data-b]'); if (b && b.dataset.b !== atual) trocarBanco(b.dataset.b); };
+  document.querySelector('.tabs').onclick = ev => { const t = ev.target.closest('.tab'); if (t) { painel = t.dataset.p; renderPainel(); } };
+  $('#p-ex').onclick = ev => {
+    const t = ev.target.closest('button'); if (!t) return;
+    if (t.dataset.i !== undefined) { const i = +t.dataset.i; aberto = aberto === i ? null : i; renderEx(); const c = $(`#ex-${i}`); if (c && aberto === i) c.scrollIntoView({block: 'nearest'}); }
+    else if (t.dataset.conf !== undefined) conferir(+t.dataset.conf);
+    else if (t.dataset.gab !== undefined) { const k = atual + t.dataset.gab; abertos[k] = !abertos[k]; renderEx(); }
+    else if (t.dataset.usar !== undefined) { const e = D[atual].ex[+t.dataset.usar]; ta.value = `-- Exercício ${+t.dataset.usar + 1} (gabarito)\n` + e.s + '\n'; guardarRascunho(); ta.focus(); toast('Gabarito copiado para o editor.'); }
+  };
+  roDia.observe($('#p-dia'));
+  $('#p-dia').onclick = ev => { const b = ev.target.closest('[data-ver]'); if (b) { ta.value = `SELECT *\nFROM ${b.dataset.ver}\nLIMIT 20;`; guardarRascunho(); rodar(); } };
+  $('#p-esq').onclick = ev => { const b = ev.target.closest('[data-ver]'); if (b) { ta.value = `SELECT *\nFROM ${b.dataset.ver}\nLIMIT 20;`; guardarRascunho(); rodar(); } };
+  $('#p-hist').onclick = ev => {
+    if (ev.target.closest('#limpahist')) { meta.hist[atual] = []; salvarMeta(); renderHist(); return; }
+    const b = ev.target.closest('[data-h]'); if (b) { ta.value = meta.hist[atual][+b.dataset.h].sql; guardarRascunho(); ta.focus(); }
+  };
+  const dlg = $('#dlg');
+  $('#resetar').onclick = () => { $('#dlg-txt').textContent = `O banco ${D[atual].nome} volta aos dados originais. Tabelas, views e linhas que você criou ou mudou nele serão perdidas. O histórico e o progresso dos exercícios ficam.`; if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); };
+  $('#dlg-nao').onclick = () => dlg.close ? dlg.close() : dlg.removeAttribute('open');
+  $('#dlg-sim').onclick = () => {
+    dbs[atual].close(); dbs[atual] = abrir(seed[atual]); mexeu[atual] = true;
+    salvarBanco(atual); dlg.close ? dlg.close() : dlg.removeAttribute('open');
+    $('#saida').innerHTML = `<div class="msg">Banco ${esc(D[atual].nome)} resetado: está igual ao original.</div>`;
+    renderPainel(); toast('Banco resetado.');
+  };
+}
+
+/* ---------- início ---------- */
+function carregarScript(src) { return new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
+async function iniciarSQL() {
+  try {
+    if (typeof initSqlJs !== 'function') throw new Error('sem wasm');
+    return await initSqlJs({locateFile: f => CDN + f});
+  } catch (e) {
+    $('#carregando').textContent = 'Carregando a versão alternativa do SQLite…';
+    await carregarScript(CDN + 'sql-asm.js');
+    return await initSqlJs();
+  }
+}
+async function iniciar() {
+  try { SQL = await iniciarSQL(); }
+  catch (e) { $('#carregando').innerHTML = '<div class="erro"><h3>Não foi possível carregar o SQLite</h3><p>Verifique a conexão com a internet e recarregue a página.</p></div>'; return; }
+  for (const n of NOMES) { const d = new SQL.Database(); d.run('PRAGMA foreign_keys = ON'); d.exec(D[n].seed); seed[n] = d.export(); d.close(); }
+  const m = await idbGet('meta');
+  if (m && m.hist) NOMES.forEach(n => { meta.hist[n] = m.hist[n] || []; meta.feitos[n] = (m.feitos && m.feitos[n]) || {}; }), meta.at = m.at || 0;
+  let local = false;
+  for (const n of NOMES) {
+    const s = await idbGet('b:' + n);
+    try { dbs[n] = s && s.bytes ? abrir(s.bytes) : abrir(seed[n]); if (s) local = true; } catch (e) { dbs[n] = abrir(seed[n]); }
+  }
+  try { const b = localStorage.getItem('banco-atual'); if (D[b]) atual = b; } catch (e) {}
+  $('#carregando').hidden = true; $('#app').hidden = false;
+  status(local ? 'Salvo neste aparelho' : 'Pronto');
+  ligar();
+  trocarBanco(atual);
+  conectarConta();
+}
+iniciar();
+}
+</script>
+</body>
+</html>
